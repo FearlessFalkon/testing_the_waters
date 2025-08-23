@@ -28,8 +28,15 @@ def display_tasks():
         print(f"Status: {status}")
         print("-" * 40)
 
-
+add_task('test_1', '27-08-2025', 0)
+add_task('test_2', None,)
+add_task('test_3')
 display_tasks()
+
+
+
+
+
 
 
 

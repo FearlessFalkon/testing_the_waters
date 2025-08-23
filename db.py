@@ -2,7 +2,7 @@
 
 import sqlite3
 
-def add_task(title, due_date = None, is_complete = False):
+def add_task(title, due_date = None, is_complete = 0):
     #connect to the database or create it if it doesn't exits
     conn = sqlite3.connect('tasks.db')
     cursor = conn.cursor()
@@ -11,14 +11,14 @@ def add_task(title, due_date = None, is_complete = False):
                    CREATE TABLE IF NOT EXISTS tasks (
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
                         title TEXT NOT NULL UNIQUE,
-                        due_date TEXT NOT NULL,
-                        is_complete BOOLEAN NOT NULL CHECK(is_complete IN(0,1))
+                        due_date TEXT DEFAULT NULL,
+                        is_complete BOOLEAN DEFAULT 0
                    )
     ''')
     cursor.execute('''
                    INSERT OR IGNORE INTO tasks (title, due_date, is_complete)
                    VALUES(?, ?, ?)
-                   ''', (title, due_date, int(is_complete)))
+                   ''', (title, due_date, is_complete))
     conn.commit()
     conn.close()
 
