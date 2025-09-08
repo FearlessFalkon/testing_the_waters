@@ -1,6 +1,7 @@
 #for GUI
 
 import tkinter as tk
+from tkinter import messagebox
 #importing exisiting function
 from db import list_tasks
 
@@ -33,7 +34,7 @@ def refresh_tasks():
 refresh_button = tk.Button(root, text = 'Refresh Tasks', command = refresh_tasks)
 refresh_button.pack(pady = 20)
 
-refresh_tasks() # calling to populate the list box.
+# refresh_tasks() # calling to populate the list box.
 
 
 title_entry = tk.Entry(root, width=40)
@@ -60,4 +61,22 @@ def DropTasks_gui():
 reset_tasks_button = tk.Button(root, text = 'Reset Tasks List', command = DropTasks_gui)
 reset_tasks_button.pack(pady = 10)
 
+
+completed_task_id_entry = tk.Entry(root, width = 40)
+completed_task_id_entry.pack(pady = 5)
+
+def MarkComplete_gui():
+    task_id_complete = completed_task_id_entry.get()
+    from db import mark_complete
+    message = mark_complete(task_id_complete)
+    messagebox.showinfo("", message)
+    refresh_tasks()
+
+
+mark_task_complete = tk.Button(root, text = 'Mark Complete', command = MarkComplete_gui)
+mark_task_complete.pack(pady = 10)
+
+
+
 root.mainloop()
+

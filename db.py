@@ -62,9 +62,19 @@ def remove_tasks(x):
 def mark_complete(task_id):
     conn = sqlite3.connect('tasks.db')
     cursor = conn.cursor()
-    cursor.execute('UPDATE tasks SET is_complete = 1 WHERE id = ?', (task_id,))
-    conn.commit()
-    conn.close()
+
+    cursor.execute('SELECT is_complete FROM tasks WHERE id = ?', (task_id, ))
+    if cursor.fetchone() is None:
+        conn.close()
+        return "Task ID is invalid"
+    elif cursor.fetchone() == 1:
+        conn.close()
+        return "Task is already complete"
+    else:
+        cursor.execute('UPDATE tasks SET is_complete = 1 WHERE id = ?', (task_id,))
+        conn.commit()
+        conn.close()
+        return "Task is marked completed"
 
 
 
